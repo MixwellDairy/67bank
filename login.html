@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67 Bank - Login</title>
+  <meta name="viewport" content="width=850">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 60px);
+      padding: 30px 0;
+    }
+    .login-box {
+      background: #f1f5fa;
+      border: 1.5px solid #a1c1db;
+      border-radius: 8px;
+      padding: 36px 40px 28px 40px;
+      min-width: 320px;
+      box-shadow: 0 4px 24px #7ab4dc22;
+    }
+    .login-box h2 {
+      margin-top: 0;
+      color: #186297;
+      font-size: 1.18em;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.2em;
+    }
+    .login-error {
+      background: #ffeded;
+      border: 1px solid #e7aaaa;
+      color: #c80000;
+      padding: 6px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      font-size: 0.97em;
+      display: none;
+    }
+    .login-hint {
+      font-size: 0.87em;
+      color: #6b8aaa;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="navbar">
+  67 Bank &nbsp;<span style="font-size:0.7em; letter-spacing:0.5px;">Personal Internet Banking</span>
+</div>
+<div class="login-wrap">
+  <div class="login-box">
+    <h2>Sign In to 67 Bank</h2>
+    <div class="login-error" id="login-error"></div>
+    <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+      <label for="login-user">Username:</label>
+      <input type="text" id="login-user" name="username" maxlength="32" placeholder="Enter username" autocomplete="username" required>
+      <label for="login-pass">Password:</label>
+      <input type="password" id="login-pass" name="password" maxlength="64" placeholder="Enter password" autocomplete="current-password" required>
+      <button type="submit" class="big-btn" style="width:100%;margin-top:4px;">Login</button>
+    </form>
+    <div class="login-hint">Hint: username <b>MixwellDairy</b>, password <b>password67</b></div>
+  </div>
+</div>
+<script src="script.js"></script>
+<script>
+  // Already logged in — go straight to overview
+  if (sessionStorage.getItem('67bank_auth')) {
+    location.href = 'index.html';
+  }
+
+  function handleLogin() {
+    const user = document.getElementById('login-user').value.trim();
+    const pass = document.getElementById('login-pass').value;
+    const err = document.getElementById('login-error');
+    err.style.display = 'none';
+    if (user.toLowerCase() !== 'mixwelldairy' || pass !== 'password67') {
+      err.innerText = 'Invalid username or password.';
+      err.style.display = 'block';
+      return;
+    }
+    doLogin(user);
+    location.href = 'index.html';
+  }
+</script>
+</body>
+</html>

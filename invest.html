@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67 Bank - Invest</title>
+  <meta name="viewport" content="width=850">
+  <link rel="stylesheet" href="styles.css">
+  <style id="theme-style"></style>
+</head>
+<body>
+<div class="alert-bar" id="notification-bar"></div>
+<div class="navbar">
+  67 Bank &nbsp;<span style="font-size:0.7em; letter-spacing:0.5px;">Personal Internet Banking</span>
+  <div class="navmenu">
+    <button onclick="location.href='index.html'" id="tab-overview">Overview</button>
+    <button onclick="location.href='transfer.html'" id="tab-transfer">Transfer</button>
+    <button onclick="location.href='loan.html'" id="tab-loan">Loan</button>
+    <button onclick="location.href='billpay.html'" id="tab-billpay">Bill Pay</button>
+    <button onclick="location.href='invest.html'" id="tab-invest">Invest</button>
+    <button onclick="location.href='inbox.html'" id="tab-inbox">Inbox</button>
+    <button onclick="location.href='settings.html'" id="tab-settings">Settings</button>
+    <button onclick="location.href='arcade.html'" id="tab-arcade">Bank Arcade</button>
+  </div>
+</div>
+<div class="login-bar">
+  Logged in as <b id="login-username"></b> &nbsp;&nbsp;|&nbsp;&nbsp; Last login: <span id="login-time"></span>
+</div>
+<div class="container">
+  <table class="main-table">
+    <tr>
+      <td class="sidebar">
+        <h2>Menu</h2>
+        <ul id="side-menu">
+          <li onclick="location.href='index.html'" id="menu-overview">Account Overview</li>
+          <li onclick="location.href='transfer.html'" id="menu-transfer">Transfer Money</li>
+          <li onclick="location.href='loan.html'" id="menu-loan">Loan Application</li>
+          <li onclick="location.href='billpay.html'" id="menu-billpay">Bill Pay</li>
+          <li onclick="location.href='invest.html'" id="menu-invest">Invest</li>
+          <li onclick="location.href='inbox.html'" id="menu-inbox">Inbox</li>
+          <li onclick="location.href='settings.html'" id="menu-settings">Settings</li>
+          <li onclick="location.href='arcade.html'" id="menu-arcade">Bank Arcade</li>
+          <li onclick="location.href='statements.html'" id="menu-statements">Statements</li>
+          <li onclick="location.href='profile.html'" id="menu-profile">Profile</li>
+          <li onclick="location.href='logout.html'" id="menu-logout">Logout</li>
+        </ul>
+      </td>
+      <td class="main-content">
+        <div class="form-section" style="max-width:620px;">
+          <h3>Invest in Stoks</h3>
+          <span style="font-size:0.96em;">Buy/sell deeply unpredictable "stoks". Values update every second. Good luck guessing!</span>
+          <table class="stoks-table">
+            <tr>
+              <th>Stock</th>
+              <th>Symbol</th>
+              <th>Price</th>
+              <th>Change</th>
+              <th>Your Holdings</th>
+              <th>Buy/Sell</th>
+            </tr>
+            <tr>
+              <td>AcmeCat</td>
+              <td>CAT</td>
+              <td id="price-CAT">$0.00</td>
+              <td id="change-CAT">+0%</td>
+              <td id="holdings-CAT">0</td>
+              <td>
+                <form onsubmit="event.preventDefault(); buySellStok('CAT', this);">
+                  <input type="number" value="1" min="1" max="9999" step="1" style="width:3em">
+                  <button class="big-btn" style="padding:2.5px 10px;" onclick="this.closest('form').setAttribute('data-action','buy')">Buy</button>
+                  <button class="big-btn" style="background:#e0b814;color:#113042;padding:2.5px 10px;border:1px solid #ac970f;" onclick="this.closest('form').setAttribute('data-action','sell')">Sell</button>
+                </form>
+              </td>
+            </tr>
+            <tr>
+              <td>GlorpCorp</td>
+              <td>GLP</td>
+              <td id="price-GLP">$0.00</td>
+              <td id="change-GLP">+0%</td>
+              <td id="holdings-GLP">0</td>
+              <td>
+                <form onsubmit="event.preventDefault(); buySellStok('GLP', this);">
+                  <input type="number" value="1" min="1" max="9999" step="1" style="width:3em">
+                  <button class="big-btn" style="padding:2.5px 10px;" onclick="this.closest('form').setAttribute('data-action','buy')">Buy</button>
+                  <button class="big-btn" style="background:#e0b814;color:#113042;padding:2.5px 10px;border:1px solid #ac970f;" onclick="this.closest('form').setAttribute('data-action','sell')">Sell</button>
+                </form>
+              </td>
+            </tr>
+            <tr>
+              <td>PorkTech</td>
+              <td>PRK</td>
+              <td id="price-PRK">$0.00</td>
+              <td id="change-PRK">+0%</td>
+              <td id="holdings-PRK">0</td>
+              <td>
+                <form onsubmit="event.preventDefault(); buySellStok('PRK', this);">
+                  <input type="number" value="1" min="1" max="9999" step="1" style="width:3em">
+                  <button class="big-btn" style="padding:2.5px 10px;" onclick="this.closest('form').setAttribute('data-action','buy')">Buy</button>
+                  <button class="big-btn" style="background:#e0b814;color:#113042;padding:2.5px 10px;border:1px solid #ac970f;" onclick="this.closest('form').setAttribute('data-action','sell')">Sell</button>
+                </form>
+              </td>
+            </tr>
+          </table>
+          <canvas class="stoks-graph" width="390" height="110" id="stoks-graph"></canvas>
+          <ul class="portfolio-list">
+            <li><b>Cash available:</b> <span id="savings-balance-invest">$0.00</span></li>
+            <li><b>Your portfolio:</b> <span id="portfolio-list">None</span></li>
+          </ul>
+          <div style="margin-top:8px;font-size:0.92em;color:#526b74;">This is not financial advice and these aren't real stoks.</div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="footer">
+  <b>© 2026 67 Bank</b> | This website is for entertainment only.<br>
+  For real money, please visit an actual bank.<br>
+  <span style="font-size:0.89em; color:#a0a8b1;">All rights reserved. <b>FDIC:</b> <s>Insured</s> Imaginary</span>
+</div>
+<script src="script.js"></script>
+<script>
+  if (checkLogin()) {
+    markActiveNav('invest');
+    updateBalancesUI();
+    initInvest();
+  }
+
+  // Stonk data (fresh prices each page visit; holdings persist via state)
+  function randomStonk() {
+    return Number((Math.random()*99.98+0.01).toFixed(2));
+  }
+
+  const stonks = {
+    CAT: {name:'AcmeCat', price:randomStonk(), last:0, history:Array(60).fill(0)},
+    GLP: {name:'GlorpCorp', price:randomStonk(), last:0, history:Array(60).fill(0)},
+    PRK: {name:'PorkTech', price:randomStonk(), last:0, history:Array(60).fill(0)},
+  };
+
+  function updatePortfolioList() {
+    const state = getState();
+    const port = [];
+    for (const k of ["CAT","GLP","PRK"])
+      if (state.holdings[k]) port.push(stonks[k].name+" ("+state.holdings[k]+")");
+    document.getElementById('portfolio-list').innerText = port.length ? port.join(', ') : "None";
+  }
+
+  function updateInvestUI() {
+    const state = getState();
+    for (const k of ["CAT","GLP","PRK"]) {
+      const s = stonks[k];
+      const last = s.last||s.price, price = s.price;
+      const perc = last ? ((price/last-1)*100).toFixed(2) : "0.00";
+      const sign = perc >= 0 ? "+" : "";
+      document.getElementById("price-"+k).innerText = "$"+price.toFixed(2);
+      document.getElementById("change-"+k).innerText = sign+perc+"%";
+      document.getElementById("change-"+k).style.color = perc>=0 ? "#19772e" : "#b72929";
+      document.getElementById("holdings-"+k).innerText = state.holdings[k]||0;
+    }
+    document.getElementById('savings-balance-invest').innerText = '$'+state.savings.toFixed(2);
+    updatePortfolioList();
+    drawStoksGraph();
+  }
+
+  function buySellStok(sym, form) {
+    const input = form.querySelector("input[type='number']");
+    const qty = Math.floor(+input.value);
+    if (qty < 1 || isNaN(qty)) return;
+    const action = form.getAttribute("data-action");
+    const stock = stonks[sym];
+    const totalPrice = +(stock.price * qty).toFixed(2);
+    const state = getState();
+    if (action === "buy") {
+      if (totalPrice > state.savings) {
+        alert("Not enough savings for this wild gamble!");
+        return;
+      }
+      state.holdings[sym] = (state.holdings[sym]||0) + qty;
+      state.savings = Number((state.savings - totalPrice).toFixed(2));
+      saveState(state);
+      updateBalancesUI();
+      updateInvestUI();
+      notify("Bought "+qty+" "+stock.name+" at $"+stock.price.toFixed(2));
+      if (state.soundNotify) beep();
+    } else if (action === "sell") {
+      if ((state.holdings[sym]||0) < qty) {
+        alert("You don't own that many "+stock.name+" stoks!");
+        return;
+      }
+      state.holdings[sym] -= qty;
+      state.savings = Number((state.savings + totalPrice).toFixed(2));
+      saveState(state);
+      updateBalancesUI();
+      updateInvestUI();
+      notify("Sold "+qty+" "+stock.name+" at $"+stock.price.toFixed(2));
+    }
+    input.value = 1;
+  }
+
+  function tickStonks() {
+    for (const sym of Object.keys(stonks)) {
+      const s = stonks[sym];
+      s.last = s.price;
+      const change = s.price * ((Math.random()-0.5)*0.6);
+      s.price = Number(Math.max(0.01, Math.min(100, s.price+change)).toFixed(2));
+      s.history.push(s.price);
+      if (s.history.length > 60) s.history.shift();
+    }
+    updateInvestUI();
+  }
+
+  function drawStoksGraph() {
+    const can = document.getElementById('stoks-graph'); if (!can) return;
+    const ctx = can.getContext('2d');
+    ctx.clearRect(0,0,can.width,can.height);
+    const colors = {CAT:'#227cf2', GLP:'#b77dfa', PRK:'#f24d3d'};
+    let prices = [];
+    Object.values(stonks).forEach(s => prices = prices.concat(s.history));
+    const max = Math.max(...prices,100), min = Math.min(...prices,0.01);
+    const w = can.width, h = can.height;
+    const n = stonks.CAT.history.length;
+    const sx = w/(n-1);
+    const drawLine = function(data,col){
+      ctx.beginPath();
+      ctx.strokeStyle=col; ctx.lineWidth=2;
+      for (let i=0;i<n;++i){
+        const x = i*sx, y = h-((data[i]-min)/(max-min+0.001))*(h-10)-4;
+        if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+    };
+    drawLine(stonks.CAT.history,colors.CAT);
+    drawLine(stonks.GLP.history,colors.GLP);
+    drawLine(stonks.PRK.history,colors.PRK);
+    ctx.font="bold 10px Verdana";
+    ctx.fillStyle=colors.CAT; ctx.fillRect(8,7,12,5); ctx.fillStyle="#155184"; ctx.fillText("CAT",22,13);
+    ctx.fillStyle=colors.GLP; ctx.fillRect(50,7,12,5); ctx.fillStyle="#155184"; ctx.fillText("GLP",64,13);
+    ctx.fillStyle=colors.PRK; ctx.fillRect(92,7,12,5); ctx.fillStyle="#155184"; ctx.fillText("PRK",106,13);
+  }
+
+  function initInvest() {
+    setInterval(tickStonks, 1100);
+    updateInvestUI();
+    setTimeout(drawStoksGraph, 500);
+  }
+</script>
+</body>
+</html>

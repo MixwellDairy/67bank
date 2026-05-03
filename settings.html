@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67 Bank - Settings</title>
+  <meta name="viewport" content="width=850">
+  <link rel="stylesheet" href="styles.css">
+  <style id="theme-style"></style>
+</head>
+<body>
+<div class="alert-bar" id="notification-bar"></div>
+<div class="navbar">
+  67 Bank &nbsp;<span style="font-size:0.7em; letter-spacing:0.5px;">Personal Internet Banking</span>
+  <div class="navmenu">
+    <button onclick="location.href='index.html'" id="tab-overview">Overview</button>
+    <button onclick="location.href='transfer.html'" id="tab-transfer">Transfer</button>
+    <button onclick="location.href='loan.html'" id="tab-loan">Loan</button>
+    <button onclick="location.href='billpay.html'" id="tab-billpay">Bill Pay</button>
+    <button onclick="location.href='invest.html'" id="tab-invest">Invest</button>
+    <button onclick="location.href='inbox.html'" id="tab-inbox">Inbox</button>
+    <button onclick="location.href='settings.html'" id="tab-settings">Settings</button>
+    <button onclick="location.href='arcade.html'" id="tab-arcade">Bank Arcade</button>
+  </div>
+</div>
+<div class="login-bar">
+  Logged in as <b id="login-username"></b> &nbsp;&nbsp;|&nbsp;&nbsp; Last login: <span id="login-time"></span>
+</div>
+<div class="container">
+  <table class="main-table">
+    <tr>
+      <td class="sidebar">
+        <h2>Menu</h2>
+        <ul id="side-menu">
+          <li onclick="location.href='index.html'" id="menu-overview">Account Overview</li>
+          <li onclick="location.href='transfer.html'" id="menu-transfer">Transfer Money</li>
+          <li onclick="location.href='loan.html'" id="menu-loan">Loan Application</li>
+          <li onclick="location.href='billpay.html'" id="menu-billpay">Bill Pay</li>
+          <li onclick="location.href='invest.html'" id="menu-invest">Invest</li>
+          <li onclick="location.href='inbox.html'" id="menu-inbox">Inbox</li>
+          <li onclick="location.href='settings.html'" id="menu-settings">Settings</li>
+          <li onclick="location.href='arcade.html'" id="menu-arcade">Bank Arcade</li>
+          <li onclick="location.href='statements.html'" id="menu-statements">Statements</li>
+          <li onclick="location.href='profile.html'" id="menu-profile">Profile</li>
+          <li onclick="location.href='logout.html'" id="menu-logout">Logout</li>
+        </ul>
+      </td>
+      <td class="main-content">
+        <div class="form-section" style="max-width:390px;">
+          <h3>Settings</h3>
+          <form id="settings-form" class="settings-form" onsubmit="event.preventDefault(); saveSettings();">
+            <label for="theme">Theme:</label>
+            <select id="theme">
+              <option value="modern">Blue Modern (default)</option>
+              <option value="classic">Classic Windows</option>
+            </select>
+            <label><input type="checkbox" id="sillyNotify"> Silly notifications</label><br>
+            <label><input type="checkbox" id="soundNotify"> Enable beep for transfers</label><br>
+            <button class="big-btn">Save Settings</button>
+          </form>
+          <div id="settings-save-msg" style="display:none;margin-top:6px;font-size:0.96em;color:#205880;">Saved!</div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="footer">
+  <b>© 2026 67 Bank</b> | This website is for entertainment only.<br>
+  For real money, please visit an actual bank.<br>
+  <span style="font-size:0.89em; color:#a0a8b1;">All rights reserved. <b>FDIC:</b> <s>Insured</s> Imaginary</span>
+</div>
+<script src="script.js"></script>
+<script>
+  if (checkLogin()) {
+    markActiveNav('settings');
+    const state = getState();
+    document.getElementById('theme').value = state.theme;
+    document.getElementById('sillyNotify').checked = state.sillyNotify;
+    document.getElementById('soundNotify').checked = state.soundNotify;
+  }
+
+  function saveSettings() {
+    const state = getState();
+    state.theme = document.getElementById('theme').value;
+    state.sillyNotify = document.getElementById('sillyNotify').checked;
+    state.soundNotify = document.getElementById('soundNotify').checked;
+    saveState(state);
+    applyTheme(state.theme);
+    document.getElementById('settings-save-msg').style.display = 'block';
+    setTimeout(() => { document.getElementById('settings-save-msg').style.display = 'none'; }, 1300);
+    notify("Settings saved. Theme: " + state.theme);
+  }
+</script>
+</body>
+</html>

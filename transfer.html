@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67 Bank - Transfer</title>
+  <meta name="viewport" content="width=850">
+  <link rel="stylesheet" href="styles.css">
+  <style id="theme-style"></style>
+</head>
+<body>
+<div class="alert-bar" id="notification-bar"></div>
+<div class="navbar">
+  67 Bank &nbsp;<span style="font-size:0.7em; letter-spacing:0.5px;">Personal Internet Banking</span>
+  <div class="navmenu">
+    <button onclick="location.href='index.html'" id="tab-overview">Overview</button>
+    <button onclick="location.href='transfer.html'" id="tab-transfer">Transfer</button>
+    <button onclick="location.href='loan.html'" id="tab-loan">Loan</button>
+    <button onclick="location.href='billpay.html'" id="tab-billpay">Bill Pay</button>
+    <button onclick="location.href='invest.html'" id="tab-invest">Invest</button>
+    <button onclick="location.href='inbox.html'" id="tab-inbox">Inbox</button>
+    <button onclick="location.href='settings.html'" id="tab-settings">Settings</button>
+    <button onclick="location.href='arcade.html'" id="tab-arcade">Bank Arcade</button>
+  </div>
+</div>
+<div class="login-bar">
+  Logged in as <b id="login-username"></b> &nbsp;&nbsp;|&nbsp;&nbsp; Last login: <span id="login-time"></span>
+</div>
+<div class="container">
+  <table class="main-table">
+    <tr>
+      <td class="sidebar">
+        <h2>Menu</h2>
+        <ul id="side-menu">
+          <li onclick="location.href='index.html'" id="menu-overview">Account Overview</li>
+          <li onclick="location.href='transfer.html'" id="menu-transfer">Transfer Money</li>
+          <li onclick="location.href='loan.html'" id="menu-loan">Loan Application</li>
+          <li onclick="location.href='billpay.html'" id="menu-billpay">Bill Pay</li>
+          <li onclick="location.href='invest.html'" id="menu-invest">Invest</li>
+          <li onclick="location.href='inbox.html'" id="menu-inbox">Inbox</li>
+          <li onclick="location.href='settings.html'" id="menu-settings">Settings</li>
+          <li onclick="location.href='arcade.html'" id="menu-arcade">Bank Arcade</li>
+          <li onclick="location.href='statements.html'" id="menu-statements">Statements</li>
+          <li onclick="location.href='profile.html'" id="menu-profile">Profile</li>
+          <li onclick="location.href='logout.html'" id="menu-logout">Logout</li>
+        </ul>
+      </td>
+      <td class="main-content">
+        <div class="form-section">
+          <h3>Transfer Money</h3>
+          <div class="success-msg" id="transfer-success"></div>
+          <div class="error-msg" id="transfer-error"></div>
+          <form id="transferForm" onsubmit="event.preventDefault(); transferMoney();">
+            <label for="recipient">Send money to:</label>
+            <select id="recipient" name="recipient">
+              <option>John Pork</option>
+              <option>Biggie Cheese</option>
+              <option>Peter Griffin</option>
+              <option>Honest Abe</option>
+              <option>Mr. Beans</option>
+              <option>Elon Husk</option>
+              <option>Grandma</option>
+            </select>
+            <label for="tamount">Amount:</label>
+            <input type="number" id="tamount" name="amount" value="67" min="1" max="99999" required>
+            <label for="tmemo">Memo (optional):</label>
+            <input type="text" id="tmemo" name="memo" maxlength="32" placeholder="Happy banking!">
+            <button type="submit" class="big-btn">Send Money</button>
+          </form>
+          <div style="font-size:0.91em; color:#38557a;margin-top:6px;">
+            *All funds transmitted are, as always, imaginary.
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="footer">
+  <b>© 2026 67 Bank</b> | This website is for entertainment only.<br>
+  For real money, please visit an actual bank.<br>
+  <span style="font-size:0.89em; color:#a0a8b1;">All rights reserved. <b>FDIC:</b> <s>Insured</s> Imaginary</span>
+</div>
+<script src="script.js"></script>
+<script>
+  if (checkLogin()) {
+    markActiveNav('transfer');
+    updateBalancesUI();
+  }
+
+  function transferMoney() {
+    const state = getState();
+    const amount = Number(document.getElementById('tamount').value);
+    const recipient = document.getElementById('recipient').value;
+    const errorMsg = document.getElementById('transfer-error');
+    const successMsg = document.getElementById('transfer-success');
+    errorMsg.style.display = "none";
+    if (amount < 1 || amount > state.checking + state.savings) {
+      errorMsg.innerText = "Please enter a valid amount (not more than available).";
+      errorMsg.style.display = "block";
+      return;
+    }
+    let c = Math.min(state.checking, amount);
+    let s = amount - c;
+    state.checking = Number((state.checking - c).toFixed(2));
+    state.savings = Number((state.savings - s).toFixed(2));
+    saveState(state);
+    updateBalancesUI();
+    successMsg.innerText = "Transfer sent! $" + amount + " to " + recipient + " (Fake funds only)";
+    successMsg.style.display = "block";
+    if (state.soundNotify) beep();
+    setTimeout(() => { successMsg.style.display = "none"; }, 2300);
+    document.getElementById('transferForm').reset();
+    notify("Transfer to " + recipient + " complete: $" + amount);
+  }
+</script>
+</body>
+</html>

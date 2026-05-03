@@ -1,3 +1,36 @@
+// ----- Auth -----
+function formatLoginTime() {
+  const now = new Date();
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d = String(now.getDate()).padStart(2,'0');
+  const m = months[now.getMonth()];
+  return `${d}-${m}-${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+}
+
+function doLogin(username) {
+  sessionStorage.setItem('67bank_auth', JSON.stringify({username, loginTime: formatLoginTime()}));
+}
+
+function checkLogin() {
+  const raw = sessionStorage.getItem('67bank_auth');
+  if (!raw) {
+    location.href = 'login.html';
+    return false;
+  }
+  const auth = JSON.parse(raw);
+  const el = document.getElementById('login-username');
+  if (el) el.innerText = auth.username;
+  const tEl = document.getElementById('login-time');
+  if (tEl) tEl.innerText = auth.loginTime;
+  return true;
+}
+
+function doLogout() {
+  sessionStorage.removeItem('67bank_auth');
+  sessionStorage.removeItem('67bank');
+  location.href = 'login.html';
+}
+
 // ----- State Management (sessionStorage) -----
 const _defaultInbox = [
   {id:1,read:false,from:'Support',subj:'Welcome to 67 Bank!',body:'We are delighted to have you. Please do not try to deposit real money.',date:'2026-05-02'},
@@ -40,12 +73,20 @@ function updateBalancesUI() {
   if (el) el.innerText = '$'+state.savings.toFixed(2);
 }
 
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 function notify(msg) {
   const state = getState();
   if (!state.sillyNotify) return;
   const b = document.getElementById('notification-bar');
   if (!b) return;
-  b.innerHTML = msg;
+  b.textContent = msg;
   b.style.background = "#fff7ca";
   setTimeout(() => {
     const s = getState();

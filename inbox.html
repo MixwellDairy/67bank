@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67 Bank - Inbox</title>
+  <meta name="viewport" content="width=850">
+  <link rel="stylesheet" href="styles.css">
+  <style id="theme-style"></style>
+</head>
+<body>
+<div class="alert-bar" id="notification-bar"></div>
+<div class="navbar">
+  67 Bank &nbsp;<span style="font-size:0.7em; letter-spacing:0.5px;">Personal Internet Banking</span>
+  <div class="navmenu">
+    <button onclick="location.href='index.html'" id="tab-overview">Overview</button>
+    <button onclick="location.href='transfer.html'" id="tab-transfer">Transfer</button>
+    <button onclick="location.href='loan.html'" id="tab-loan">Loan</button>
+    <button onclick="location.href='billpay.html'" id="tab-billpay">Bill Pay</button>
+    <button onclick="location.href='invest.html'" id="tab-invest">Invest</button>
+    <button onclick="location.href='inbox.html'" id="tab-inbox">Inbox</button>
+    <button onclick="location.href='settings.html'" id="tab-settings">Settings</button>
+    <button onclick="location.href='arcade.html'" id="tab-arcade">Bank Arcade</button>
+  </div>
+</div>
+<div class="login-bar">
+  Logged in as <b id="login-username"></b> &nbsp;&nbsp;|&nbsp;&nbsp; Last login: <span id="login-time"></span>
+</div>
+<div class="container">
+  <table class="main-table">
+    <tr>
+      <td class="sidebar">
+        <h2>Menu</h2>
+        <ul id="side-menu">
+          <li onclick="location.href='index.html'" id="menu-overview">Account Overview</li>
+          <li onclick="location.href='transfer.html'" id="menu-transfer">Transfer Money</li>
+          <li onclick="location.href='loan.html'" id="menu-loan">Loan Application</li>
+          <li onclick="location.href='billpay.html'" id="menu-billpay">Bill Pay</li>
+          <li onclick="location.href='invest.html'" id="menu-invest">Invest</li>
+          <li onclick="location.href='inbox.html'" id="menu-inbox">Inbox</li>
+          <li onclick="location.href='settings.html'" id="menu-settings">Settings</li>
+          <li onclick="location.href='arcade.html'" id="menu-arcade">Bank Arcade</li>
+          <li onclick="location.href='statements.html'" id="menu-statements">Statements</li>
+          <li onclick="location.href='profile.html'" id="menu-profile">Profile</li>
+          <li onclick="location.href='logout.html'" id="menu-logout">Logout</li>
+        </ul>
+      </td>
+      <td class="main-content">
+        <h3 style="margin-top:0;">Secure Message Inbox</h3>
+        <ul class="inbox-list" id="inbox-list"></ul>
+        <div id="inbox-message-content"></div>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="footer">
+  <b>© 2026 67 Bank</b> | This website is for entertainment only.<br>
+  For real money, please visit an actual bank.<br>
+  <span style="font-size:0.89em; color:#a0a8b1;">All rights reserved. <b>FDIC:</b> <s>Insured</s> Imaginary</span>
+</div>
+<script src="script.js"></script>
+<script>
+  if (checkLogin()) {
+    markActiveNav('inbox');
+    renderInbox();
+  }
+
+  function renderInbox() {
+    const state = getState();
+    const ul = document.getElementById('inbox-list');
+    ul.innerHTML = "";
+    state.inbox.sort((a,b) => b.id-a.id).forEach(msg => {
+      const li = document.createElement('li');
+      li.innerHTML = "<b>"+escHtml(msg.subj)+"</b><br><span style='font-size:0.91em;'>From: "+escHtml(msg.from)+" &mdash; "+escHtml(msg.date)+"</span>";
+      li.className = msg.read ? "read" : "unread";
+      li.onclick = function() {
+        msg.read = true;
+        saveState(state);
+        renderInbox();
+        showInboxMsg(msg);
+      };
+      ul.appendChild(li);
+    });
+  }
+
+  function showInboxMsg(msg) {
+    document.getElementById('inbox-message-content').innerHTML =
+      "<div class='inbox-message'><b>"+escHtml(msg.subj)+"</b><br><i>From: "+escHtml(msg.from)+" | "+escHtml(msg.date)+"</i><br><br>"+escHtml(msg.body)+"</div>";
+  }
+</script>
+</body>
+</html>

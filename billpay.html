@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>67 Bank - Bill Pay</title>
+  <meta name="viewport" content="width=850">
+  <link rel="stylesheet" href="styles.css">
+  <style id="theme-style"></style>
+</head>
+<body>
+<div class="alert-bar" id="notification-bar"></div>
+<div class="navbar">
+  67 Bank &nbsp;<span style="font-size:0.7em; letter-spacing:0.5px;">Personal Internet Banking</span>
+  <div class="navmenu">
+    <button onclick="location.href='index.html'" id="tab-overview">Overview</button>
+    <button onclick="location.href='transfer.html'" id="tab-transfer">Transfer</button>
+    <button onclick="location.href='loan.html'" id="tab-loan">Loan</button>
+    <button onclick="location.href='billpay.html'" id="tab-billpay">Bill Pay</button>
+    <button onclick="location.href='invest.html'" id="tab-invest">Invest</button>
+    <button onclick="location.href='inbox.html'" id="tab-inbox">Inbox</button>
+    <button onclick="location.href='settings.html'" id="tab-settings">Settings</button>
+    <button onclick="location.href='arcade.html'" id="tab-arcade">Bank Arcade</button>
+  </div>
+</div>
+<div class="login-bar">
+  Logged in as <b id="login-username"></b> &nbsp;&nbsp;|&nbsp;&nbsp; Last login: <span id="login-time"></span>
+</div>
+<div class="container">
+  <table class="main-table">
+    <tr>
+      <td class="sidebar">
+        <h2>Menu</h2>
+        <ul id="side-menu">
+          <li onclick="location.href='index.html'" id="menu-overview">Account Overview</li>
+          <li onclick="location.href='transfer.html'" id="menu-transfer">Transfer Money</li>
+          <li onclick="location.href='loan.html'" id="menu-loan">Loan Application</li>
+          <li onclick="location.href='billpay.html'" id="menu-billpay">Bill Pay</li>
+          <li onclick="location.href='invest.html'" id="menu-invest">Invest</li>
+          <li onclick="location.href='inbox.html'" id="menu-inbox">Inbox</li>
+          <li onclick="location.href='settings.html'" id="menu-settings">Settings</li>
+          <li onclick="location.href='arcade.html'" id="menu-arcade">Bank Arcade</li>
+          <li onclick="location.href='statements.html'" id="menu-statements">Statements</li>
+          <li onclick="location.href='profile.html'" id="menu-profile">Profile</li>
+          <li onclick="location.href='logout.html'" id="menu-logout">Logout</li>
+        </ul>
+      </td>
+      <td class="main-content">
+        <div class="form-section" style="max-width:530px;">
+          <h3>Bill Pay</h3>
+          <table class="bill-table">
+            <tr>
+              <th>Payee</th><th>Amount Due</th><th>Pay</th>
+            </tr>
+            <tr>
+              <td>Nevergy Electric</td>
+              <td>$32.45</td>
+              <td>
+                <form onsubmit="event.preventDefault(); payBill('Nevergy', 32.45, this)">
+                  <input type="number" min="0.01" step="0.01" value="32.45" style="width:4em">
+                  <button class="big-btn" style="padding:2.5px 10px;">Pay</button>
+                </form>
+              </td>
+            </tr>
+            <tr>
+              <td>Moov Mobile</td>
+              <td>$15.99</td>
+              <td>
+                <form onsubmit="event.preventDefault(); payBill('Moov', 15.99, this)">
+                  <input type="number" min="0.01" step="0.01" value="15.99" style="width:4em">
+                  <button class="big-btn" style="padding:2.5px 10px;">Pay</button>
+                </form>
+              </td>
+            </tr>
+            <tr>
+              <td>IndoNet</td>
+              <td>$8.21</td>
+              <td>
+                <form onsubmit="event.preventDefault(); payBill('IndoNet', 8.21, this)">
+                  <input type="number" min="0.01" step="0.01" value="8.21" style="width:4em">
+                  <button class="big-btn" style="padding:2.5px 10px;">Pay</button>
+                </form>
+              </td>
+            </tr>
+            <tr>
+              <td>Shady Water</td>
+              <td>$6.75</td>
+              <td>
+                <form onsubmit="event.preventDefault(); payBill('Shady Water', 6.75, this)">
+                  <input type="number" min="0.01" step="0.01" value="6.75" style="width:4em">
+                  <button class="big-btn" style="padding:2.5px 10px;">Pay</button>
+                </form>
+              </td>
+            </tr>
+          </table>
+          <div id="billpay-msg" style="display:none;margin:7px 0 0 0;font-size:0.97em;"></div>
+          <div style="font-size:0.91em; color:#38557a;margin-top:6px;">
+            *All payments are for fun only. No utility will thank you.
+          </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="footer">
+  <b>© 2026 67 Bank</b> | This website is for entertainment only.<br>
+  For real money, please visit an actual bank.<br>
+  <span style="font-size:0.89em; color:#a0a8b1;">All rights reserved. <b>FDIC:</b> <s>Insured</s> Imaginary</span>
+</div>
+<script src="script.js"></script>
+<script>
+  if (checkLogin()) {
+    markActiveNav('billpay');
+  }
+
+  function payBill(payee, due, form) {
+    const state = getState();
+    const amount = Number(form.querySelector("input[type='number']").value);
+    const msg = document.getElementById('billpay-msg');
+    if (amount > state.checking + state.savings) {
+      msg.innerText = "Insufficient funds!";
+      msg.className = "error-msg";
+      msg.style.display = "block";
+      return;
+    }
+    if (amount > due * 1.3) {
+      msg.innerText = "You cannot overpay your bill! Transaction flagged and reversed.";
+      msg.className = "bill-overpay";
+      msg.style.display = "block";
+      notify("Overpayment detected for " + payee);
+      setTimeout(() => { msg.style.display = "none"; }, 2100);
+      return;
+    }
+    if (amount < 0.01) return;
+    let c = Math.min(state.checking, amount);
+    let s = amount - c;
+    state.checking = Number((state.checking - c).toFixed(2));
+    state.savings = Number((state.savings - s).toFixed(2));
+    saveState(state);
+    msg.innerText = "Bill paid to " + payee + " for $" + amount.toFixed(2) + "! (Just kidding, but it feels good)";
+    msg.className = "bill-success";
+    msg.style.display = "block";
+    updateBalancesUI();
+    notify(payee + " 'paid': $" + amount.toFixed(2));
+    setTimeout(() => { msg.style.display = "none"; }, 2000);
+  }
+</script>
+</body>
+</html>
